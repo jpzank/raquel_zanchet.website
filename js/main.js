@@ -45,3 +45,10 @@ if (nav) {
         });
     }, { passive: true });
 }
+
+// As respostas do FAQ ficam fechadas na tela, mas no papel uma pergunta sem
+// resposta não serve para nada. O CSS de impressão não consegue abrir um
+// <details>, então elas abrem aqui antes de imprimir.
+window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('details').forEach(d => { d.open = true; });
+});

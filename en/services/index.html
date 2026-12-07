@@ -6,6 +6,7 @@ lang: "en"
 alt_url: "/pages/servicos/"
 permalink: /en/services/
 main_class: "projects-container"
+jsonld: "servicos"
 description: "Hospitality design, FF&E curation and hotel implementation. Concept, product positioning, prototype room, OS&E, styling and pre-opening."
 og_description: "Hospitality design, FF&E curation and hotel implementation. Engaged by stage or from concept to operation."
 og_image: "/images/og-servicos.jpg"
@@ -15,8 +16,21 @@ og_image_alt: "Natural pool ringed by rainforest, under the Raquel Zanchet Hospi
 <header class="page-header">
     <h1>SERVICES</h1>
     <h2>Three stages, engaged together or on their own</h2>
-    <p class="intro-text">The work connects design, operation, investment and guest experience. Every decision balances identity, durability and perceived value.</p>
+    <p class="intro-text">For investors, owners and operators. The work connects design, operation, investment and guest experience, and every decision balances identity, durability and perceived value.</p>
 </header>
+
+<section class="diferencial">
+    <div class="diferencial-grade">
+        <div>
+            <p class="diferencial-rotulo">The difference</p>
+            <h2>Curation by someone who has opened hotels</h2>
+        </div>
+        <div class="diferencial-texto">
+            <p>Raquel Zanchet conceived and set up Jardim da Amazônia Lodge, in operation since 1997, and co-founded Zank Hotel Boutique in Salvador. She knows a project from the side of those who invest in it and run it.</p>
+            <p>So every choice is weighed by what housekeeping can maintain, what stands up to daily use and what guests actually notice, not only by how the finished room photographs.</p>
+        </div>
+    </div>
+</section>
 
 <div class="servicos">
     <section class="servico" id="hospitality-design">
@@ -97,6 +111,18 @@ og_image_alt: "Natural pool ringed by rainforest, under the Raquel Zanchet Hospi
         <p class="servico-resumo">Interiors for signature suites and rooftops, concept and styling for bars and restaurants, facade studies and conceptual landscaping in retrofits, and new spaces after opening.</p>
     </section>
 </div>
+
+<p class="frase">What goes into the design has to work in the housekeeping routine, not just in the launch photos.</p>
+
+<section class="faq">
+    <h2>Frequently asked questions</h2>
+{%- for item in site.data.faq.en %}
+    <details>
+        <summary>{{ item.pergunta | escape }}</summary>
+        <p>{{ item.resposta | escape }}</p>
+    </details>
+{%- endfor %}
+</section>
 
 <section class="convite">
     <p>Tell us the type of property, how many keys, what stage it is at and the expected opening date. The conversation starts further along.</p>

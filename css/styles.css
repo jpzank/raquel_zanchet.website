@@ -920,9 +920,171 @@ main.inicio {
    encurtaria todas as linhas por igual, que é pior que a viúva. */
 .entregas li,
 .convite p,
-.prova-rotulo,
 .servico-sub {
     text-wrap: balance;
+}
+
+/* --------------------------------------------------------------------------
+   Serviços: o diferencial, a frase e as perguntas frequentes
+   --------------------------------------------------------------------------
+
+   Três recursos tirados de uma referência de procurement hoteleiro, em volume
+   menor: uma faixa escura que corta o branco contínuo da página, a abertura em
+   duas colunas com o título grande de um lado e o argumento do outro, e a
+   frase isolada entre seções. É a única faixa escura do site, e por isso ela
+   marca o argumento principal da página. */
+
+.diferencial {
+    width: 100vw;
+    margin: 0 0 var(--e-9) calc(50% - 50vw);
+    padding: var(--e-9) 0;
+    background-color: var(--tinta);
+    color: var(--papel);
+}
+
+.diferencial-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--e-7);
+    align-items: start;
+    max-width: var(--largura-total);
+    margin: 0 auto;
+    padding: 0 var(--e-5);
+}
+
+/* O fio de acento em vermelho some sobre o cinza escuro (o tom da marca dá
+   menos de 2:1 ali), então aqui ele clareia. É traço de 1px, não texto. */
+.diferencial-rotulo {
+    font-size: var(--t-xs);
+    letter-spacing: var(--ls-rotulo);
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: var(--e-4);
+}
+
+.diferencial-rotulo::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: #C9A0A0;
+    margin-bottom: var(--e-5);
+}
+
+.diferencial h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.15;
+    letter-spacing: var(--ls-hero);
+    text-wrap: balance;
+}
+
+.diferencial-texto p {
+    font-size: var(--t-md);
+    line-height: var(--line-height-relaxed);
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 52ch;
+    text-wrap: pretty;
+}
+
+.diferencial-texto p:first-child {
+    font-family: var(--font-display);
+    font-size: var(--t-lg);
+    color: var(--papel);
+    margin-bottom: var(--e-5);
+}
+
+/* A frase não é citação de ninguém, então é parágrafo e não blockquote. */
+.frase {
+    max-width: 30ch;
+    margin: var(--e-9) auto;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.3;
+    text-align: center;
+    color: var(--tinta);
+    text-wrap: balance;
+}
+
+.frase::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--marca);
+    margin: 0 auto var(--e-6);
+}
+
+/* Fechadas por padrão: cinco respostas abertas devolveriam à página o
+   comprimento que ela acabou de perder. A pergunta vai em serifa grande
+   porque ela é o conteúdo que se escaneia; a resposta só abre para quem quer. */
+.faq {
+    max-width: var(--largura-texto);
+    margin: 0 auto var(--e-9);
+}
+
+.faq > h2 {
+    font-size: var(--t-sm);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: var(--ls-rotulo);
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+    text-align: center;
+    margin-bottom: var(--e-6);
+}
+
+.faq details {
+    border-top: 1px solid var(--fio);
+}
+
+.faq details:last-of-type {
+    border-bottom: 1px solid var(--fio);
+}
+
+.faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--e-5);
+    padding: var(--e-5) 0;
+    font-family: var(--font-display);
+    font-size: var(--t-xl);
+    color: var(--tinta);
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.3s ease;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    flex: none;
+    font-family: var(--font-primary);
+    font-size: var(--t-xl);
+    font-weight: var(--font-weight-light);
+    color: var(--marca);
+    transition: transform 0.25s ease;
+}
+
+.faq details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq summary:hover {
+    color: var(--marca);
+}
+
+.faq details p {
+    max-width: 62ch;
+    padding-bottom: var(--e-5);
+    font-size: var(--t-md);
+    line-height: var(--line-height-relaxed);
+    color: var(--tinta-suave);
+    text-wrap: pretty;
 }
 
 /* --------------------------------------------------------------------------
@@ -1717,6 +1879,27 @@ footer {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .diferencial {
+        padding: var(--e-8) 0;
+        margin-bottom: var(--e-7);
+    }
+
+    .diferencial-grade {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--e-5);
+        padding: 0 var(--e-4);
+    }
+
+    .frase,
+    .faq {
+        margin-top: var(--e-7);
+        margin-bottom: var(--e-7);
+    }
+
+    .faq summary {
+        font-size: var(--t-lg);
+    }
+
     /* O retrato passa para cima do texto e encolhe: em coluna estreita, 300px
        de foto empurrariam o parágrafo para fora da primeira tela. */
     .apresentacao {
@@ -1950,6 +2133,19 @@ footer {
     .projects-container {
         max-width: none;
         padding: 0;
+    }
+
+    .diferencial {
+        width: auto;
+        margin: 0 0 var(--e-6);
+        padding: 0;
+        background: none;
+        color: #000;
+    }
+
+    .diferencial-texto p,
+    .diferencial-rotulo {
+        color: #000;
     }
 
     .hero {

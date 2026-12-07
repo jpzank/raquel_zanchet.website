@@ -5,6 +5,7 @@ nav: "servicos"
 lang: "pt-BR"
 alt_url: "/en/services/"
 main_class: "projects-container"
+jsonld: "servicos"
 description: "Hospitality design, curadoria de FF&E e implantação. Conceito, posicionamento de produto, quarto-protótipo, OS&E, styling e pré-abertura."
 og_description: "Hospitality design, curadoria de FF&E e implantação. Contratação por fase ou do conceito à operação."
 og_image: "/images/og-servicos.jpg"
@@ -14,8 +15,21 @@ og_image_alt: "Lâmina d'água natural cercada de mata, sob o logo Raquel Zanche
 <header class="page-header">
     <h1>SERVIÇOS</h1>
     <h2>Três fases, contratadas juntas ou separadas</h2>
-    <p class="intro-text">O trabalho conecta design, operação, investimento e experiência do hóspede. Cada decisão equilibra identidade, durabilidade e percepção de valor.</p>
+    <p class="intro-text">Para investidores, proprietários e operadores. O trabalho conecta design, operação, investimento e experiência do hóspede, e cada decisão equilibra identidade, durabilidade e percepção de valor.</p>
 </header>
+
+<section class="diferencial">
+    <div class="diferencial-grade">
+        <div>
+            <p class="diferencial-rotulo">O diferencial</p>
+            <h2>Curadoria feita por quem já abriu hotel</h2>
+        </div>
+        <div class="diferencial-texto">
+            <p>Raquel Zanchet concebeu e implantou o Jardim da Amazônia Lodge, em operação desde 1997, e foi cofundadora do Zank Hotel Boutique, em Salvador. Conhece o projeto também do lado de quem empreende e opera.</p>
+            <p>Por isso cada escolha é pesada pelo que a governança consegue manter, pelo que aguenta o uso diário e pelo que o hóspede percebe, e não só pela imagem do ambiente pronto.</p>
+        </div>
+    </div>
+</section>
 
 <div class="servicos">
     <section class="servico" id="hospitality-design">
@@ -102,6 +116,18 @@ og_image_alt: "Lâmina d'água natural cercada de mata, sob o logo Raquel Zanche
         <p class="servico-resumo">Interiores de suítes especiais e rooftop, conceito e styling de bar e restaurante, estudos de fachada e paisagismo conceitual em retrofit, e novos espaços depois da abertura.</p>
     </section>
 </div>
+
+<p class="frase">O que entra no projeto precisa funcionar na rotina da governança, não só na foto de lançamento.</p>
+
+<section class="faq">
+    <h2>Perguntas frequentes</h2>
+{%- for item in site.data.faq.pt %}
+    <details>
+        <summary>{{ item.pergunta | escape }}</summary>
+        <p>{{ item.resposta | escape }}</p>
+    </details>
+{%- endfor %}
+</section>
 
 <section class="convite">
     <p>Conte o tipo de empreendimento, quantas unidades, em que fase está e a data prevista de abertura. A conversa começa mais adiantada.</p>

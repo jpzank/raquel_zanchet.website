@@ -65,6 +65,9 @@
 {%- if page.jsonld == 'projetos' %}
 {% include jsonld-projetos.html %}
 {%- endif %}
+{%- if page.jsonld == 'servicos' %}
+{% include jsonld-faq.html %}
+{%- endif %}
 </head>
 <body>
     <a class="skip-link" href="#conteudo">{% if idioma == 'en' %}Skip to content{% else %}Pular para o conteúdo{% endif %}</a>
