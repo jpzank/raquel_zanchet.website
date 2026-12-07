@@ -344,6 +344,31 @@ main.inicio {
     object-position: center 60%;
 }
 
+/* Cinemagraph do canal, que o main.js põe só no celular, por cima da foto
+   parada do mesmo quadro. Entra transparente e aparece quando começa a
+   tocar. Se a janela crescer depois de carregada, ele some, porque acima de
+   639px a foto por baixo é outra. */
+.hero video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.hero video.tocando {
+    opacity: 1;
+}
+
+@media (min-width: 640px) {
+    .hero video {
+        display: none;
+    }
+}
+
 /* Degradê de baixo para cima, só onde o texto fica. A metade de cima da foto
    continua limpa. */
 .hero::after {
@@ -351,6 +376,14 @@ main.inicio {
     position: absolute;
     inset: 0;
     background: linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.28) 45%, rgba(0, 0, 0, 0) 75%);
+}
+
+/* O canal é mais claro que a lâmina d'água do desktop, com céu e folhagem
+   clara atrás do título. O degradê sobe mais e escurece um pouco mais. */
+@media (max-width: 639px) {
+    .hero::after {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.42) 50%, rgba(0, 0, 0, 0) 85%);
+    }
 }
 
 .hero-texto {
@@ -2120,6 +2153,7 @@ footer {
     .destaques,
     .apresentacao img,
     .hero img,
+    .hero video,
     .hero::after,
     .hero .botao,
     .fases-link,
