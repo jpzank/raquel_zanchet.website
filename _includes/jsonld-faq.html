@@ -1,0 +1,24 @@
+{%- comment -%}
+  FAQPage da página de serviços, gerado do mesmo _data/faq.yml que a página
+  mostra. O Google hoje só exibe o FAQ como resultado expandido para poucos
+  tipos de site, então o ganho aqui é o conteúdo ficar legível como pergunta
+  e resposta, não um destaque garantido na busca.
+{%- endcomment -%}
+{%- assign idioma = page.lang | default: 'pt-BR' -%}
+{%- if idioma == 'en' %}{% assign faq = site.data.faq.en %}{% else %}{% assign faq = site.data.faq.pt %}{% endif %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "{{ idioma }}",
+      "mainEntity": [
+{%- for item in faq %}
+        {
+          "@type": "Question",
+          "name": {{ item.pergunta | jsonify }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.resposta | jsonify }} }
+        }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+      ]
+    }
+    </script>

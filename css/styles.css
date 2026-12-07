@@ -86,6 +86,9 @@
     --ls-rotulo: 0.12em;
     --ls-nav: 0.06em;
     --ls-hero: -0.01em;
+
+    /* Altura da navegação fixa, medida. Muda no bloco de 639px. */
+    --nav-altura: 63px;
 }
 
 * {
@@ -104,6 +107,10 @@ body {
     line-height: var(--line-height-normal);
     color: var(--tinta);
     background-color: var(--papel);
+    /* A foto de abertura da home sangra com 100vw, e 100vw inclui a barra de
+       rolagem onde ela ocupa espaço. Sem o clip sobrariam uns 15px de rolagem
+       horizontal. É clip e não hidden para não criar contexto de rolagem. */
+    overflow-x: clip;
 }
 
 /* <picture> é só um invólucro para o <source> WebP: não deve criar caixa
@@ -188,7 +195,13 @@ main a:not([class]):hover {
     width: 100%;
     background: rgba(255, 255, 255, 0.98);
     z-index: 1000;
-    padding: var(--e-2) 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-5);
+    /* A marca alinha com a margem esquerda do conteúdo, e não com a borda da
+       tela: o recuo é o mesmo que o main deixa dentro dos seus 1120px. */
+    padding: var(--e-2) max(var(--e-5), calc((100% - var(--largura-total)) / 2 + var(--e-5)));
     border-bottom: 1px solid transparent;
     transition: border-color 0.3s ease;
 }
@@ -199,18 +212,31 @@ main a:not([class]):hover {
     backdrop-filter: blur(4px);
 }
 
-/* São sete itens com o botão de idioma. O gap de 3rem cabia em quatro e
-   passava a largura da tela, então diminuiu, e a lista pode quebrar em duas
-   linhas quando não couber. Onde ela quebra, o padding-top do main aumenta
-   junto, senão a navegação fixa cobre o começo do conteúdo. */
+/* A marca leva à home, e por isso não há item "Início". Altura de 30px: o
+   logo tem duas linhas, e abaixo disso a palavra HOSPITALITY deixa de ser
+   lida. O padding vertical leva a área de toque acima dos 44px. */
+.nav-principal .nav-marca {
+    flex: none;
+    padding: var(--e-2) 0;
+}
+
+.nav-marca img {
+    display: block;
+    height: 30px;
+    width: auto;
+}
+
+/* Quatro seções e o botão de idioma. Eram sete itens, que quebravam em duas
+   linhas abaixo de 600px; agora quem vai para a segunda linha no celular é
+   a lista inteira, embaixo da marca (ver o bloco de 639px). */
 .nav-principal ul {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
     list-style: none;
-    gap: var(--e-2) var(--e-6);
+    gap: var(--e-2) var(--e-5);
     margin: 0;
-    padding: 0 var(--e-4);
+    padding: 0;
 }
 
 /* O link tinha 15px de altura de toque, abaixo dos 24px que a WCAG 2.2 pede
@@ -222,8 +248,8 @@ main a:not([class]):hover {
     padding: var(--e-3) var(--e-1);
     text-decoration: none;
     color: var(--tinta);
-    font-size: var(--t-md);
-    letter-spacing: var(--ls-nav);
+    font-size: var(--t-sm);
+    letter-spacing: var(--ls-rotulo);
     transition: color 0.3s;
     font-weight: var(--font-weight-regular);
 }
@@ -250,7 +276,7 @@ main a:not([class]):hover {
 /* Marca visualmente a página atual, além do aria-current para leitores de
    tela. O traço é desenhado por pseudo-elemento para acompanhar o texto, e
    não a borda inferior da área de toque, que agora é bem maior. */
-.nav-principal a[aria-current="page"]::after {
+.nav-principal li a[aria-current="page"]::after {
     content: "";
     position: absolute;
     left: var(--e-1);
@@ -279,95 +305,98 @@ main,
     background-color: var(--papel);
 }
 
+/* Na home a foto de abertura encosta na navegação, então o recuo do topo é
+   só a altura da barra. O valor muda nos mesmos cortes em que a barra muda
+   de altura, no bloco responsivo. */
+main.inicio {
+    padding-top: var(--nav-altura);
+}
+
 /* --------------------------------------------------------------------------
    Home, hero
    -------------------------------------------------------------------------- */
 
-/* O espaçamento aqui era cumulativo: o padding-top do main somado a um
-   margin-top e a mais padding empurravam qualquer texto para fora da primeira
-   tela. Fica curto para que o título caiba antes da dobra. */
-/* Sem recuo embaixo: o vão até a próxima seção é a margem dela, e somar os
-   dois dava 144px onde todo o resto da página respira 96. */
+/* A home abria com texto sobre branco, e a melhor foto do site ficava no
+   meio da página. Agora ela é a abertura: sangra de ponta a ponta, com o
+   título por cima, embaixo e à esquerda, alinhado à margem do conteúdo.
+
+   O arquivo maior tem 1600px. Em tela retina larga ele sobe de escala e
+   amolece um pouco, o que a foto aguenta por ser de textura e estar sob o
+   degradê. Se o original de câmera aparecer, basta somar um 2400w ao srcset. */
 .hero {
-    text-align: center;
-    padding: var(--e-5) 0 0;
-    max-width: var(--largura-texto);
-    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    height: min(84vh, 760px);
+    min-height: 440px;
+    overflow: hidden;
+    color: var(--papel);
 }
 
-/* O logo é vetorial, então qualquer largura sai nítida, inclusive em tela
-   retina. Os 366px vêm do desenho original e continuam porque é a medida
-   que o layout foi feito para receber, não porque haja limite técnico. */
-.hero .logo {
-    width: 366px;
-    max-width: 100%;
-    height: auto;
-    margin: var(--e-6) auto;
-    display: block;
+.hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+}
+
+/* Degradê de baixo para cima, só onde o texto fica. A metade de cima da foto
+   continua limpa. */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.28) 45%, rgba(0, 0, 0, 0) 75%);
+}
+
+.hero-texto {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--largura-total);
+    margin: 0 auto;
+    padding: 0 var(--e-5) var(--e-8);
 }
 
 .hero h1 {
     font-family: var(--font-display);
-    font-size: var(--t-hero);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
     font-weight: var(--font-weight-regular);
-    line-height: 1.18;
+    line-height: 1.1;
     letter-spacing: var(--ls-hero);
-    color: var(--tinta);
+    max-width: 17ch;
     text-wrap: balance;
-    margin-bottom: var(--e-4);
+    margin-bottom: var(--e-6);
 }
 
-/* Um degrau maior que os outros textos de abertura. A serifa tem altura-x
-   menor que a sans no mesmo corpo, e em 18px o texto perdia presença logo
-   abaixo de um título de 44px. */
-.hero-sub {
-    font-size: var(--t-xl);
-    color: var(--tinta-suave);
-    max-width: 44ch;
-    margin: 0 auto var(--e-6);
-    text-wrap: pretty;
-}
-
-.hero-acoes {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: var(--e-3);
-    margin-bottom: var(--e-7);
-}
-
-/* Provas: fatos verificáveis, todos vindos das páginas internas. Era uma
-   grade com borda em volta e fio entre as células, o que fazia quatro
-   números parecerem uma planilha. Dois fios horizontais bastam. */
+/* Provas: três fatos verificáveis, numa linha só, logo abaixo da foto. Eram
+   três colunas com número grande e legenda de duas linhas, e "1997" ao lado
+   de "NYT" pesava igual sem valer igual. */
 .provas {
     list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-    gap: var(--e-5);
-    margin: 0;
-    padding: var(--e-5) 0;
-    border-top: 1px solid var(--fio);
-    border-bottom: 1px solid var(--fio);
-    text-align: left;
-}
-
-.prova-valor {
-    display: block;
-    font-size: var(--t-2xl);
-    font-weight: var(--font-weight-light);
-    color: var(--tinta);
-    line-height: var(--line-height-tight);
-    margin-bottom: var(--e-1);
-    font-variant-numeric: tabular-nums;
-}
-
-.prova-rotulo {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--e-2) var(--e-5);
+    margin: var(--e-6) 0 0;
+    padding: 0;
     font-size: var(--t-xs);
     letter-spacing: var(--ls-rotulo);
     text-transform: uppercase;
     color: var(--tinta-suave);
-    line-height: 1.45;
+}
+
+.provas li + li::before {
+    content: "·";
+    margin-right: var(--e-5);
+}
+
+.provas cite {
+    font-style: normal;
 }
 
 /* --------------------------------------------------------------------------
@@ -397,13 +426,16 @@ main,
     border-color: var(--marca-escura);
 }
 
-.botao-vazio {
-    background-color: transparent;
-    color: var(--marca);
+/* Botão sobre foto escura, na abertura da home. */
+.botao-claro {
+    background-color: var(--papel);
+    border-color: var(--papel);
+    color: var(--tinta);
 }
 
-.botao-vazio:hover {
-    background-color: var(--marca-suave);
+.botao-claro:hover {
+    background-color: transparent;
+    color: var(--papel);
 }
 
 /* --------------------------------------------------------------------------
@@ -418,7 +450,6 @@ main,
    Vale só para abertura de seção e de página. Rótulo de subgrupo, dentro de
    uma seção, continua sem fio, senão a página vira uma sequência de traços. */
 
-.areas > h2::before,
 .fases > h2::before,
 .honorable-mentions h2::before,
 .page-header h1::before {
@@ -439,7 +470,6 @@ main,
    qual parágrafo carrega o argumento: o olho entende a hierarquia sem que
    nada precise ficar maior nem colorido. */
 
-.hero-sub,
 .page-header .intro-text,
 .servico-resumo,
 .convite p,
@@ -478,17 +508,15 @@ main,
 }
 
 /* --------------------------------------------------------------------------
-   Áreas de atuação e as três fases, na home
+   As três fases, na home
    -------------------------------------------------------------------------- */
 
-.areas,
 .fases {
     margin: var(--e-9) auto;
 }
 
 /* Um único desenho de rótulo de seção, usado onde antes havia três: um h2 de
    14px em Áreas e Fases e um de 32px em Menções Honrosas. */
-.areas > h2,
 .fases > h2,
 .honorable-mentions h2 {
     font-size: var(--t-sm);
@@ -498,46 +526,6 @@ main,
     color: var(--tinta-suave);
     text-align: center;
     margin-bottom: var(--e-7);
-}
-
-.areas-grade {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: var(--e-7) var(--e-6);
-}
-
-/* Cinco áreas. Com auto-fit o número de colunas caía para quatro por poucos
-   pixels e sobrava uma órfã, então as quebras são declaradas: cinco lado a
-   lado, depois três, depois duas, depois uma. */
-.areas-cinco {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--e-7) var(--e-5);
-}
-
-@media (max-width: 1040px) {
-    .areas-cinco {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 700px) {
-    .areas-cinco {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 420px) {
-    .areas-cinco {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-.area-icone {
-    width: 28px;
-    height: 28px;
-    color: var(--tinta);
-    display: block;
-    margin-bottom: var(--e-3);
 }
 
 .fases-grade {
@@ -556,7 +544,6 @@ main,
     margin-bottom: var(--e-2);
 }
 
-.area h3,
 .fase h3 {
     font-size: var(--t-md);
     font-weight: var(--font-weight-medium);
@@ -564,7 +551,6 @@ main,
     margin-bottom: var(--e-2);
 }
 
-.area p,
 .fase p {
     font-size: var(--t-sm);
     line-height: var(--line-height-relaxed);
@@ -574,6 +560,14 @@ main,
 .fases-link {
     text-align: center;
     margin-top: var(--e-7);
+}
+
+/* Collab saiu da navegação; o caminho a partir de Projetos é este. */
+.projetos-collab {
+    text-align: center;
+    margin: var(--e-8) 0 0;
+    font-family: var(--font-display);
+    color: var(--tinta-suave);
 }
 
 /* --------------------------------------------------------------------------
@@ -625,14 +619,6 @@ main,
     color: var(--marca);
 }
 
-/* O número vem do próprio desenho da página de serviços, onde as seções já
-   são 01 a 04. Serve também para o índice não ser confundido com a lista de
-   categorias logo acima, que é parecida de longe e diz outra coisa. */
-.indice-num {
-    color: var(--marca);
-    margin-right: var(--e-2);
-}
-
 /* Sem isto o salto deixa o título embaixo da navegação fixa, que tem 65px no
    desktop e 91px no celular. */
 [id]:target,
@@ -645,25 +631,9 @@ main,
    Faixas de imagem
    --------------------------------------------------------------------------
 
-   As fotos ficam contidas na largura do site, e não sangram de ponta a ponta.
-   Não é escolha estética: os arquivos têm 1600px de largura, que é exportação
-   para web e não original de câmera. Numa faixa de largura total em monitor
-   grande a imagem sobe de escala e amolece. Contida em 1120px ela ainda entra
-   com folga, e no trio cada foto recebe cerca de 350px a partir de uma origem
-   de 1066, o que dá nitidez até em tela retina.
-
-   Se os originais aparecerem, a sangria de ponta a ponta passa a ser
-   possível, e com ela a faixa escura entre duas imagens. */
-
-.faixa-foto {
-    margin: var(--e-9) auto;
-}
-
-.faixa-foto img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
+   O trio fica contido na largura de texto: cada foto recebe cerca de 230px a
+   partir de uma origem de 700, o que dá nitidez até em tela retina. A única
+   imagem que sangra de ponta a ponta é a abertura da home. */
 
 .trio-fotos {
     display: grid;
@@ -835,31 +805,13 @@ main,
     margin-bottom: var(--e-5);
 }
 
-/* Subgrupos dentro de cada serviço, com os mesmos nomes do documento da
-   Raquel. Eram dez rótulos em vermelho numa página só, o que transformava o
-   acento em cor de subtítulo. Em tinta cheia eles hierarquizam igual. */
-.servico h4 {
-    font-size: var(--t-sm);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: var(--ls-rotulo);
-    text-transform: uppercase;
+/* Bloco final, sem número: o que entra sob demanda, fora das três fases. */
+.servico > h3 {
+    font-family: var(--font-display);
+    font-size: var(--t-xl);
+    font-weight: var(--font-weight-regular);
     color: var(--tinta);
-    margin: var(--e-6) 0 var(--e-2);
-}
-
-/* Delimitações de escopo. Ficam em cinza e em corpo menor porque são
-   ressalvas, não promessas, mas continuam legíveis. */
-.servico-nota {
-    font-size: var(--t-sm);
-    line-height: var(--line-height-relaxed);
-    color: var(--tinta-suave);
-    margin: var(--e-3) 0 0;
-    padding-left: var(--e-4);
-    border-left: 1px solid var(--fio);
-}
-
-.servico h4 + .servico-nota {
-    margin-top: var(--e-1);
+    margin-bottom: var(--e-3);
 }
 
 .entregas {
@@ -912,11 +864,8 @@ main,
 .project-content > p,
 .caso p,
 .project-development p,
-.clipping-intro p,
-.clipping-intro blockquote,
 .mention-item p,
 .servico-resumo,
-.servico-nota,
 .entregas li,
 .lt-corpo p,
 .bloco-texto p {
@@ -941,15 +890,12 @@ main,
 .project-content > p,
 .caso p,
 .project-development p,
-.clipping-intro p,
 .mention-item p,
 .servico-resumo,
-.servico-nota,
 .lt-corpo p,
 .bloco-texto p,
 .page-header .intro-text,
 .apresentacao p,
-.area p,
 .fase p,
 .quotes p {
     text-wrap: pretty;
@@ -974,9 +920,171 @@ main,
    encurtaria todas as linhas por igual, que é pior que a viúva. */
 .entregas li,
 .convite p,
-.prova-rotulo,
 .servico-sub {
     text-wrap: balance;
+}
+
+/* --------------------------------------------------------------------------
+   Serviços: o diferencial, a frase e as perguntas frequentes
+   --------------------------------------------------------------------------
+
+   Três recursos tirados de uma referência de procurement hoteleiro, em volume
+   menor: uma faixa escura que corta o branco contínuo da página, a abertura em
+   duas colunas com o título grande de um lado e o argumento do outro, e a
+   frase isolada entre seções. É a única faixa escura do site, e por isso ela
+   marca o argumento principal da página. */
+
+.diferencial {
+    width: 100vw;
+    margin: 0 0 var(--e-9) calc(50% - 50vw);
+    padding: var(--e-9) 0;
+    background-color: var(--tinta);
+    color: var(--papel);
+}
+
+.diferencial-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--e-7);
+    align-items: start;
+    max-width: var(--largura-total);
+    margin: 0 auto;
+    padding: 0 var(--e-5);
+}
+
+/* O fio de acento em vermelho some sobre o cinza escuro (o tom da marca dá
+   menos de 2:1 ali), então aqui ele clareia. É traço de 1px, não texto. */
+.diferencial-rotulo {
+    font-size: var(--t-xs);
+    letter-spacing: var(--ls-rotulo);
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: var(--e-4);
+}
+
+.diferencial-rotulo::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: #C9A0A0;
+    margin-bottom: var(--e-5);
+}
+
+.diferencial h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.15;
+    letter-spacing: var(--ls-hero);
+    text-wrap: balance;
+}
+
+.diferencial-texto p {
+    font-size: var(--t-md);
+    line-height: var(--line-height-relaxed);
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 52ch;
+    text-wrap: pretty;
+}
+
+.diferencial-texto p:first-child {
+    font-family: var(--font-display);
+    font-size: var(--t-lg);
+    color: var(--papel);
+    margin-bottom: var(--e-5);
+}
+
+/* A frase não é citação de ninguém, então é parágrafo e não blockquote. */
+.frase {
+    max-width: 30ch;
+    margin: var(--e-9) auto;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.3;
+    text-align: center;
+    color: var(--tinta);
+    text-wrap: balance;
+}
+
+.frase::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--marca);
+    margin: 0 auto var(--e-6);
+}
+
+/* Fechadas por padrão: cinco respostas abertas devolveriam à página o
+   comprimento que ela acabou de perder. A pergunta vai em serifa grande
+   porque ela é o conteúdo que se escaneia; a resposta só abre para quem quer. */
+.faq {
+    max-width: var(--largura-texto);
+    margin: 0 auto var(--e-9);
+}
+
+.faq > h2 {
+    font-size: var(--t-sm);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: var(--ls-rotulo);
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+    text-align: center;
+    margin-bottom: var(--e-6);
+}
+
+.faq details {
+    border-top: 1px solid var(--fio);
+}
+
+.faq details:last-of-type {
+    border-bottom: 1px solid var(--fio);
+}
+
+.faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--e-5);
+    padding: var(--e-5) 0;
+    font-family: var(--font-display);
+    font-size: var(--t-xl);
+    color: var(--tinta);
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.3s ease;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    flex: none;
+    font-family: var(--font-primary);
+    font-size: var(--t-xl);
+    font-weight: var(--font-weight-light);
+    color: var(--marca);
+    transition: transform 0.25s ease;
+}
+
+.faq details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq summary:hover {
+    color: var(--marca);
+}
+
+.faq details p {
+    max-width: 62ch;
+    padding-bottom: var(--e-5);
+    font-size: var(--t-md);
+    line-height: var(--line-height-relaxed);
+    color: var(--tinta-suave);
+    text-wrap: pretty;
 }
 
 /* --------------------------------------------------------------------------
@@ -1180,23 +1288,6 @@ main,
     width: 20px;
     height: 20px;
     fill: currentColor;
-}
-
-.categories {
-    list-style: none;
-    padding: 0;
-    margin: var(--e-7) 0;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: var(--e-3) var(--e-6);
-}
-
-.categories li {
-    font-size: var(--t-sm);
-    letter-spacing: var(--ls-rotulo);
-    text-transform: uppercase;
-    color: var(--tinta-suave);
 }
 
 /* O minmax(0, 1fr) existe para conter o cartão. Item de grid nasce com
@@ -1418,14 +1509,6 @@ main,
     border-top: 1px solid var(--fio);
 }
 
-.section-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--e-3);
-    margin-bottom: var(--e-6);
-}
-
 /* Era um h2 e herdava o negrito padrão do navegador; virou h4 para corrigir a
    ordem de títulos, então o peso precisa ser declarado, senão cai no peso
    leve de .project-content h4. */
@@ -1435,39 +1518,18 @@ main,
     color: var(--tinta-suave);
     letter-spacing: var(--ls-rotulo);
     text-transform: uppercase;
-    margin: 0;
-}
-
-.clip-icon {
-    width: 16px;
-    height: 16px;
-    fill: var(--tinta-suave);
-    transform: rotate(45deg);
-}
-
-.clipping-section .separator {
-    display: flex;
-    align-items: center;
-    margin: var(--e-6) 0;
-}
-
-.clipping-section .separator .line {
-    height: 1px;
-    flex-grow: 1;
-    background-color: var(--fio);
-}
-
-/* O losango entre os fios era ornamento puro, e ornamento é a primeira coisa
-   que sai quando o objetivo é sobriedade. O fio sozinho separa igual. */
-.clipping-section .separator .diamond {
-    display: none;
+    margin: 0 0 var(--e-5);
 }
 
 .clipping-section .gallery {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
     gap: var(--e-6);
-    margin: var(--e-6) 0;
+    margin: 0;
+}
+
+.clipping-section figure {
+    margin: 0;
 }
 
 .clipping-section .gallery img {
@@ -1476,32 +1538,10 @@ main,
     display: block;
 }
 
-.clipping-section .clipping-intro {
-    margin: var(--e-6) 0;
-}
-
-.clipping-section .clipping-intro p {
-    font-size: var(--t-md);
-    line-height: var(--line-height-relaxed);
-    color: var(--tinta);
-    margin-bottom: var(--e-5);
-}
-
-/* O padding e o text-align vinham de uma regra `blockquote` genérica que a
-   regra específica não sobrescrevia, valores consolidados aqui. */
-.clipping-section blockquote {
-    font-style: italic;
-    color: var(--tinta);
-    border-left: 1px solid var(--fio);
-    padding-left: var(--e-5);
-    margin: var(--e-6) 0;
-    font-size: var(--t-md);
-    line-height: var(--line-height-relaxed);
-}
-
-.clipping-section blockquote em {
-    font-weight: var(--font-weight-medium);
-    font-style: italic;
+.clipping-section figcaption {
+    margin-top: var(--e-3);
+    font-size: var(--t-sm);
+    color: var(--tinta-suave);
 }
 
 /* --------------------------------------------------------------------------
@@ -1810,26 +1850,17 @@ footer {
         padding: 100px var(--e-4) 0;
     }
 
-    .nav-principal ul {
-        gap: var(--e-2) var(--e-5);
-    }
-
     .hero {
-        padding: var(--e-2) 0 var(--e-6);
+        height: min(78vh, 640px);
+        min-height: 400px;
     }
 
-    .hero .logo {
-        width: 260px;
-        margin: var(--e-5) auto var(--e-6);
-    }
-
-    .hero-acoes .botao {
-        flex: 1 1 12rem;
+    .hero-texto {
+        padding: 0 var(--e-4) var(--e-7);
     }
 
     /* O ritmo entre seções cai de 6rem para 3rem no celular. Antes variava
        entre 56 e 96px sem regra, e a página parecia montada por partes. */
-    .areas,
     .fases,
     .destaques,
     .honorable-mentions {
@@ -1840,16 +1871,33 @@ footer {
         margin: var(--e-7) auto var(--e-5);
     }
 
-    .areas-grade {
-        gap: var(--e-6) var(--e-5);
-    }
-
     .fases-grade {
         gap: var(--e-6);
     }
 
     .destaques {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .diferencial {
+        padding: var(--e-8) 0;
+        margin-bottom: var(--e-7);
+    }
+
+    .diferencial-grade {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--e-5);
+        padding: 0 var(--e-4);
+    }
+
+    .frase,
+    .faq {
+        margin-top: var(--e-7);
+        margin-bottom: var(--e-7);
+    }
+
+    .faq summary {
+        font-size: var(--t-lg);
     }
 
     /* O retrato passa para cima do texto e encolhe: em coluna estreita, 300px
@@ -1880,18 +1928,6 @@ footer {
 
     .page-header h2 {
         font-size: var(--t-lg);
-    }
-
-    /* Empilhar em coluna servia para as duas categorias de Projetos, mas em
-       Serviços são cinco e viravam uma torre que empurrava o conteúdo para
-       fora da primeira tela. Em linha com quebra funciona nos dois casos. */
-    .categories {
-        gap: var(--e-3) var(--e-4);
-        margin: var(--e-6) 0;
-    }
-
-    .categories li {
-        font-size: var(--t-xs);
     }
 
     .projects-grid {
@@ -1959,25 +1995,22 @@ footer {
     }
 }
 
-/* Com o botão de idioma são sete itens de navegação, e por volta dos 760px
-   eles deixam de caber em uma linha com a letra e os vãos de desktop. Este
-   bloco diminui os dois, e só isso já mantém a barra numa linha até perto
-   dos 600px: medido, ela pede 602px em português e 595px em inglês. */
+/* Letra e vãos um pouco menores na faixa de tablet, para a marca e os
+   quatro itens caberem numa linha até os 640px. */
 @media (max-width: 767px) {
     .nav-principal ul {
         gap: var(--e-1) var(--e-4);
     }
 
-    /* Recuo menor que no desktop porque abaixo dos 600px são duas linhas:
-       com 0,8rem a barra fixa passava de 115px e comia um sétimo da tela.
-       Com 0,55rem a área de toque fica em 33px, acima dos 24px do nível AA. */
+    /* Área de toque de 33px, acima dos 24px do nível AA, para a barra de
+       duas linhas do celular não passar de 100px. */
     .nav-principal a {
         font-size: var(--t-sm);
         letter-spacing: var(--ls-nav);
         padding: var(--e-2) var(--e-1);
     }
 
-    .nav-principal a[aria-current="page"]::after {
+    .nav-principal li a[aria-current="page"]::after {
         bottom: 0.4rem;
     }
 }
@@ -1993,9 +2026,45 @@ footer {
    numa faixa de só 38px; errar para baixo deixaria a barra de duas linhas
    encostada no texto. */
 @media (max-width: 639px) {
+    :root {
+        --nav-altura: 86px;
+    }
+
+    /* Marca em cima, centralizada, e a lista inteira embaixo. Com a marca e
+       os quatro itens na mesma linha a barra pedia cerca de 460px. */
+    .nav-principal {
+        flex-direction: column;
+        gap: 0;
+        padding: var(--e-1) var(--e-4);
+    }
+
+    .nav-principal .nav-marca {
+        padding: var(--e-2) 0 var(--e-1);
+    }
+
+    .nav-marca img {
+        height: 26px;
+    }
+
+    .nav-principal ul {
+        justify-content: center;
+    }
+
     main,
     .projects-container {
         padding-top: 116px;
+    }
+
+    /* Num celular as três provas não cabem numa linha, e o ponto separador
+       sobrava no começo da segunda. Empilhadas, sem ponto. */
+    .provas {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--e-1);
+    }
+
+    .provas li + li::before {
+        content: none;
     }
 
     /* A barra tem de 91 a 97px em duas linhas aqui, então o alvo do salto
@@ -2007,10 +2076,13 @@ footer {
     }
 }
 
-/* Abaixo de 400px os sete itens quebravam em três linhas, e a barra fixa
-   passava a cobrir o começo do conteúdo. Letra e vãos um pouco menores
-   devolvem a barra para duas linhas. */
+/* Abaixo de 400px a lista de baixo precisa de letra e vãos menores para
+   continuar numa linha só. */
 @media (max-width: 400px) {
+    :root {
+        --nav-altura: 83px;
+    }
+
     .nav-principal ul {
         gap: var(--e-1) var(--e-3);
     }
@@ -2045,10 +2117,11 @@ footer {
     .indice,
     .skip-link,
     .trio-fotos,
-    .faixa-foto,
     .destaques,
     .apresentacao img,
-    .hero-acoes,
+    .hero img,
+    .hero::after,
+    .hero .botao,
     .fases-link,
     .convite .botao,
     .project-links,
@@ -2060,6 +2133,27 @@ footer {
     .projects-container {
         max-width: none;
         padding: 0;
+    }
+
+    .diferencial {
+        width: auto;
+        margin: 0 0 var(--e-6);
+        padding: 0;
+        background: none;
+        color: #000;
+    }
+
+    .diferencial-texto p,
+    .diferencial-rotulo {
+        color: #000;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 0;
+        width: auto;
+        margin: 0;
+        color: #000;
     }
 
     body {

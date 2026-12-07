@@ -1,0 +1,25 @@
+# Perguntas frequentes da página de serviços, nas duas línguas.
+# Um lugar só para o texto que aparece na página e para o FAQPage dos dados
+# estruturados: se a resposta mudar aqui, muda nos dois.
+pt:
+  - pergunta: "O que é FF&E?"
+    resposta: "Furniture, Fixtures & Equipment: mobiliário, iluminação, cortinas, tapetes, objetos e arte, tudo o que dá forma aos ambientes e não faz parte da construção. É o que o hóspede vê e toca, e onde o conceito do hotel vira coisa concreta."
+  - pergunta: "E OS&E?"
+    resposta: "Operating Supplies & Equipment: os itens da operação diária, como enxoval, amenities, louças, talheres, uniformes e equipamentos de governança. Pesam menos no orçamento que o FF&E, mas aparecem em cada momento da estadia."
+  - pergunta: "Em que momento chamar?"
+    resposta: "O ideal é no conceito, antes do projeto executivo. Entrando cedo dá para alinhar orçamento, prazo de entrega dos fornecedores e posicionamento enquanto as decisões ainda são baratas de mudar. Chamar a curadoria com a obra adiantada costuma sair mais caro e atrasar a abertura."
+  - pergunta: "A curadoria inclui as compras?"
+    resposta: "Não. A curadoria seleciona, especifica e recomenda fornecedores, com as quantidades definidas. Compra, negociação, pagamentos, logística e recebimento ficam com o contratante, com a equipe do hotel ou com uma empresa de procurement, e a Raquel acompanha a validação do que é instalado."
+  - pergunta: "Baixar o custo descaracteriza o projeto?"
+    resposta: "Não precisa. Cada troca é avaliada por identidade, durabilidade, manutenção e percepção de valor, além do preço. A alternativa mais barata entra quando preserva o que define o hotel, e fica de fora quando não preserva."
+en:
+  - pergunta: "What is FF&E?"
+    resposta: "Furniture, Fixtures & Equipment: furniture, lighting, curtains, rugs, objects and art, everything that shapes the spaces without being part of the building. It is what guests see and touch, and where the hotel's concept becomes something concrete."
+  - pergunta: "And OS&E?"
+    resposta: "Operating Supplies & Equipment: the items of daily operation, such as linen, amenities, tableware, cutlery, uniforms and housekeeping equipment. They weigh less on the budget than FF&E, but show up in every moment of the stay."
+  - pergunta: "When should I bring you in?"
+    resposta: "Ideally at concept stage, before detailed design. Coming in early aligns budget, supplier lead times and positioning while decisions are still cheap to change. Bringing curation in once construction is well under way tends to cost more and delay the opening."
+  - pergunta: "Does the curation include purchasing?"
+    resposta: "No. The curation selects, specifies and recommends suppliers, with quantities defined. Purchasing, negotiation, payments, logistics and receiving stay with the client, the hotel team or a procurement firm, and Raquel follows the sign-off of what gets installed."
+  - pergunta: "Does cutting cost compromise the design?"
+    resposta: "It doesn't have to. Every swap is weighed for identity, durability, maintenance and perceived value, as well as price. The cheaper option goes in when it keeps what defines the hotel, and stays out when it doesn't."
